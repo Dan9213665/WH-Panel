@@ -83,7 +83,7 @@ namespace WH_Panel
                 dgwSerials.Columns.Add(abalanceColumn);
 
 
-             
+
             }
         }
         public class SerialInfo
@@ -185,110 +185,265 @@ namespace WH_Panel
                 }
             }
         }
+        //private async void txtbSearchIPN_KeyDown(object sender, KeyEventArgs e)
+        //{
+        //    if (e.KeyCode == Keys.Enter)
+        //    {
+        //        txtbSearchMFPN.Clear();
+        //        string partName = txtbSearchIPN.Text.Trim();
+        //        if (string.IsNullOrEmpty(partName))
+        //        {
+        //            MessageBox.Show("Please enter a valid IPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //            return;
+        //        }
+        //        dgwSerials.Rows.Clear();
+        //        //string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{partName}'&$expand=PARTPARENT_SUBFORM";
+        //        string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{partName}'&$select=PARTNAME&$expand=PARTPARENT_SUBFORM($select=PARENTNAME)";
+
+        //        using (HttpClient client = new HttpClient())
+        //        {
+        //            try
+        //            {
+        //                // Set the request headers
+        //                client.DefaultRequestHeaders.Accept.Clear();
+        //                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //                //string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{settings.ApiUsername}:{settings.ApiPassword}"));
+        //                //client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credentials);
+
+
+        //                string usedUser = ApiHelper.AuthenticateClient(client);
+        //                // string usedUser = ApiHelper.AuthenticateClient(client);
+
+        //                // Make the HTTP GET request for part details
+        //                HttpResponseMessage partResponse = await client.GetAsync(partUrl);
+        //                partResponse.EnsureSuccessStatusCode();
+        //                string partResponseBody = await partResponse.Content.ReadAsStringAsync();
+        //                var partApiResponse = JsonConvert.DeserializeObject<JObject>(partResponseBody);
+        //                if (partApiResponse == null)
+        //                {
+        //                    txtbLog.SelectionColor = Color.Red;
+        //                    txtbLog.AppendText("partApiResponse is null\n");
+        //                    txtbLog.ScrollToCaret();
+        //                    return;
+        //                }
+        //                if (partApiResponse["value"] == null)
+        //                {
+        //                    txtbLog.SelectionColor = Color.Red;
+        //                    txtbLog.AppendText("partApiResponse[\"value\"] is null\n");
+        //                    txtbLog.ScrollToCaret();
+        //                    return;
+        //                }
+        //                if (!partApiResponse["value"].Any())
+        //                {
+        //                    txtbLog.SelectionColor = Color.Red;
+        //                    txtbLog.AppendText("partApiResponse[\"value\"] is empty\n");
+        //                    txtbLog.ScrollToCaret();
+        //                    return;
+        //                }
+        //                var part = partApiResponse["value"].FirstOrDefault();
+        //                if (part == null)
+        //                {
+        //                    txtbLog.SelectionColor = Color.Red;
+        //                    txtbLog.AppendText("part is null\n");
+        //                    txtbLog.ScrollToCaret();
+        //                    return;
+        //                }
+        //                txtbLog.AppendText($"IPN: {partName}\n");
+        //                txtbLog.ScrollToCaret();
+        //                var partParentSubform = part["PARTPARENT_SUBFORM"];
+        //                if (partParentSubform == null || !partParentSubform.Any())
+        //                {
+        //                    txtbLog.SelectionColor = Color.Red;
+        //                    txtbLog.AppendText("partParentSubform is null or empty\n");
+        //                    txtbLog.ScrollToCaret();
+        //                    return;
+        //                }
+        //                foreach (var parent in partParentSubform)
+        //                {
+        //                    string parentName = parent["PARENTNAME"]?.ToString();
+        //                    if (parentName == null)
+        //                    {
+        //                        txtbLog.SelectionColor = Color.Red;
+        //                        txtbLog.AppendText("parentName is null\n");
+        //                        txtbLog.ScrollToCaret();
+        //                        continue;
+        //                    }
+        //                    txtbLog.AppendText($"Parent IPN: {parentName}\n");
+        //                    txtbLog.ScrollToCaret();
+        //                    await FetchAndDisplaySerials(parentName, partName);
+        //                }
+        //            }
+        //            catch (HttpRequestException ex)
+        //            {
+        //                txtbLog.SelectionColor = Color.Red;
+        //                txtbLog.AppendText($"HttpRequestException txtbSearchIPN_KeyDown error: {ex.Message}\n");
+        //                txtbLog.ScrollToCaret();
+        //            }
+        //            catch (Exception ex)
+        //            {
+        //                txtbLog.SelectionColor = Color.Red;
+        //                txtbLog.AppendText($"Exception txtbSearchIPN_KeyDown error: {ex.Message}\n");
+        //                txtbLog.AppendText($"Stack Trace: {ex.StackTrace}\n");
+        //                txtbLog.ScrollToCaret();
+        //            }
+        //        }
+        //    }
+        //}
+
+
+        //private async void txtbSearchIPN_KeyDown(object sender, KeyEventArgs e)
+        //{
+        //    if (e.KeyCode != Keys.Enter) return;
+
+        //    txtbSearchMFPN.Clear();
+        //    string partName = txtbSearchIPN.Text.Trim();
+        //    if (string.IsNullOrEmpty(partName))
+        //    {
+        //        MessageBox.Show("Please enter a valid IPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //        return;
+        //    }
+
+        //    dgwSerials.Rows.Clear();
+        //    string escapedPartName = Uri.EscapeDataString(partName.Replace("'", "''"));
+        //    string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{escapedPartName}'&$select=PARTNAME&$expand=PARTPARENT_SUBFORM($select=PARENTNAME)";
+
+        //    try
+        //    {
+        //        using (var request = new HttpRequestMessage(HttpMethod.Get, partUrl))
+        //        {
+        //            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //            string usedUser = ApiHelper.AuthenticateClient(request);
+
+        //            HttpResponseMessage partResponse = await _httpClient.SendAsync(request);
+        //            partResponse.EnsureSuccessStatusCode();
+        //            string partResponseBody = await partResponse.Content.ReadAsStringAsync();
+        //            var partApiResponse = JsonConvert.DeserializeObject<JObject>(partResponseBody);
+
+        //            var part = partApiResponse?["value"]?.FirstOrDefault();
+        //            if (part == null)
+        //            {
+        //                txtbLog.SelectionColor = Color.Red;
+        //                txtbLog.AppendText($"IPN not found: {partName}\n");
+        //                txtbLog.ScrollToCaret();
+        //                return;
+        //            }
+
+        //            txtbLog.AppendText($"IPN: {partName}\n");
+        //            var partParentSubform = part["PARTPARENT_SUBFORM"] as JArray;
+        //            if (partParentSubform == null || !partParentSubform.Any())
+        //            {
+        //                txtbLog.SelectionColor = Color.Red;
+        //                txtbLog.AppendText("No parent assemblies found for this IPN.\n");
+        //                txtbLog.ScrollToCaret();
+        //                return;
+        //            }
+
+        //            var uniqueParents = partParentSubform
+        //                .Select(p => p["PARENTNAME"]?.ToString())
+        //                .Where(name => !string.IsNullOrWhiteSpace(name))
+        //                .Distinct()
+        //                .ToList();
+
+        //            txtbLog.AppendText($"Found {uniqueParents.Count} unique parent(s).\n");
+        //            txtbLog.ScrollToCaret();
+
+        //            await FetchAndDisplaySerialsForParents(uniqueParents, partName);
+        //        }
+        //    }
+        //    catch (HttpRequestException ex)
+        //    {
+        //        txtbLog.SelectionColor = Color.Red;
+        //        txtbLog.AppendText($"HttpRequestException txtbSearchIPN_KeyDown error: {ex.Message}\n");
+        //        txtbLog.ScrollToCaret();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        txtbLog.SelectionColor = Color.Red;
+        //        txtbLog.AppendText($"Exception txtbSearchIPN_KeyDown error: {ex.Message}\n");
+        //        txtbLog.ScrollToCaret();
+        //    }
+        //}
+
         private async void txtbSearchIPN_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
+            if (e.KeyCode != Keys.Enter) return;
+
+            txtbSearchMFPN.Clear();
+            string partName = txtbSearchIPN.Text.Trim();
+            if (string.IsNullOrEmpty(partName))
             {
-                txtbSearchMFPN.Clear();
-                string partName = txtbSearchIPN.Text.Trim();
-                if (string.IsNullOrEmpty(partName))
+                MessageBox.Show("Please enter a valid IPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            dgwSerials.Rows.Clear();
+            string escapedPartName = Uri.EscapeDataString(partName.Replace("'", "''"));
+            string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{escapedPartName}'&$select=PARTNAME&$expand=PARTPARENT_SUBFORM($select=PARENTNAME)";
+
+            try
+            {
+                using (var request = new HttpRequestMessage(HttpMethod.Get, partUrl))
                 {
-                    MessageBox.Show("Please enter a valid IPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-                dgwSerials.Rows.Clear();
-                //string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{partName}'&$expand=PARTPARENT_SUBFORM";
-                string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{partName}'&$select=PARTNAME&$expand=PARTPARENT_SUBFORM($select=PARENTNAME)";
+                    request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    string usedUser = ApiHelper.AuthenticateClient(request);
 
-                using (HttpClient client = new HttpClient())
-                {
-                    try
-                    {
-                        // Set the request headers
-                        client.DefaultRequestHeaders.Accept.Clear();
-                        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        //string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{settings.ApiUsername}:{settings.ApiPassword}"));
-                        //client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credentials);
+                    HttpResponseMessage partResponse = await _httpClient.SendAsync(request);
+                    partResponse.EnsureSuccessStatusCode();
+                    string partResponseBody = await partResponse.Content.ReadAsStringAsync();
+                    var partApiResponse = JsonConvert.DeserializeObject<JObject>(partResponseBody);
 
-
-                        string usedUser = ApiHelper.AuthenticateClient(client);
-                        // string usedUser = ApiHelper.AuthenticateClient(client);
-
-                        // Make the HTTP GET request for part details
-                        HttpResponseMessage partResponse = await client.GetAsync(partUrl);
-                        partResponse.EnsureSuccessStatusCode();
-                        string partResponseBody = await partResponse.Content.ReadAsStringAsync();
-                        var partApiResponse = JsonConvert.DeserializeObject<JObject>(partResponseBody);
-                        if (partApiResponse == null)
-                        {
-                            txtbLog.SelectionColor = Color.Red;
-                            txtbLog.AppendText("partApiResponse is null\n");
-                            txtbLog.ScrollToCaret();
-                            return;
-                        }
-                        if (partApiResponse["value"] == null)
-                        {
-                            txtbLog.SelectionColor = Color.Red;
-                            txtbLog.AppendText("partApiResponse[\"value\"] is null\n");
-                            txtbLog.ScrollToCaret();
-                            return;
-                        }
-                        if (!partApiResponse["value"].Any())
-                        {
-                            txtbLog.SelectionColor = Color.Red;
-                            txtbLog.AppendText("partApiResponse[\"value\"] is empty\n");
-                            txtbLog.ScrollToCaret();
-                            return;
-                        }
-                        var part = partApiResponse["value"].FirstOrDefault();
-                        if (part == null)
-                        {
-                            txtbLog.SelectionColor = Color.Red;
-                            txtbLog.AppendText("part is null\n");
-                            txtbLog.ScrollToCaret();
-                            return;
-                        }
-                        txtbLog.AppendText($"IPN: {partName}\n");
-                        txtbLog.ScrollToCaret();
-                        var partParentSubform = part["PARTPARENT_SUBFORM"];
-                        if (partParentSubform == null || !partParentSubform.Any())
-                        {
-                            txtbLog.SelectionColor = Color.Red;
-                            txtbLog.AppendText("partParentSubform is null or empty\n");
-                            txtbLog.ScrollToCaret();
-                            return;
-                        }
-                        foreach (var parent in partParentSubform)
-                        {
-                            string parentName = parent["PARENTNAME"]?.ToString();
-                            if (parentName == null)
-                            {
-                                txtbLog.SelectionColor = Color.Red;
-                                txtbLog.AppendText("parentName is null\n");
-                                txtbLog.ScrollToCaret();
-                                continue;
-                            }
-                            txtbLog.AppendText($"Parent IPN: {parentName}\n");
-                            txtbLog.ScrollToCaret();
-                            await FetchAndDisplaySerials(parentName, partName);
-                        }
-                    }
-                    catch (HttpRequestException ex)
+                    var part = partApiResponse?["value"]?.FirstOrDefault();
+                    if (part == null)
                     {
                         txtbLog.SelectionColor = Color.Red;
-                        txtbLog.AppendText($"HttpRequestException txtbSearchIPN_KeyDown error: {ex.Message}\n");
+                        txtbLog.AppendText($"IPN not found: {partName}\n");
                         txtbLog.ScrollToCaret();
+                        return;
                     }
-                    catch (Exception ex)
+
+                    txtbLog.AppendText($"IPN: {partName}\n");
+                    var partParentSubform = part["PARTPARENT_SUBFORM"] as JArray;
+                    if (partParentSubform == null || !partParentSubform.Any())
                     {
                         txtbLog.SelectionColor = Color.Red;
-                        txtbLog.AppendText($"Exception txtbSearchIPN_KeyDown error: {ex.Message}\n");
-                        txtbLog.AppendText($"Stack Trace: {ex.StackTrace}\n");
+                        txtbLog.AppendText("No parent assemblies found for this IPN.\n");
                         txtbLog.ScrollToCaret();
+                        return;
                     }
+
+                    var uniqueParents = partParentSubform
+                        .Select(p => p["PARENTNAME"]?.ToString())
+                        .Where(name => !string.IsNullOrWhiteSpace(name))
+                        .Distinct()
+                        .ToList();
+
+                    txtbLog.SelectionColor = Color.White;
+                    txtbLog.AppendText($"Found {uniqueParents.Count} unique parent(s) for {partName}:\n");
+                    foreach (string parent in uniqueParents)
+                    {
+                        txtbLog.AppendText($"- {parent}\n");
+                    }
+                    txtbLog.ScrollToCaret();
+
+                    await FetchAndDisplaySerialsForParents(uniqueParents, partName);
                 }
             }
+            catch (HttpRequestException ex)
+            {
+                txtbLog.SelectionColor = Color.Red;
+                txtbLog.AppendText($"HttpRequestException txtbSearchIPN_KeyDown error: {ex.Message}\n");
+                txtbLog.ScrollToCaret();
+            }
+            catch (Exception ex)
+            {
+                txtbLog.SelectionColor = Color.Red;
+                txtbLog.AppendText($"Exception txtbSearchIPN_KeyDown error: {ex.Message}\n");
+                txtbLog.ScrollToCaret();
+            }
         }
+
+
+
         //private async Task FetchAndDisplaySerials(string parentName,string originIPN)
         //{
         //    //string serialUrl = $"{baseUrl}SERIAL?$filter=PARTNAME eq '{parentName}'";
@@ -413,12 +568,116 @@ namespace WH_Panel
         //    }
         //}
 
+        //private async Task FetchAndDisplaySerials(string parentName, string originIPN)
+        //{
+        //    // Updated URL to include KITITEMS_SUBFORM expansion for the specific Part and Balance
+        //    string serialUrl = $"{baseUrl}SERIAL?$filter=PARTNAME eq '{parentName}'" +
+        //                       $"&$select=SERIALNAME,SERIALDES,SERIALSTATUSDES,REVNUM" +
+        //                       $"&$expand=KITITEMS_SUBFORM($select=PARTNAME,ABALANCE)";
+
+        //    using (HttpClient client = new HttpClient())
+        //    {
+        //        try
+        //        {
+        //            txtbLog.SelectionColor = Color.Yellow;
+        //            txtbLog.AppendText($"Fetching serials and kit balances for: {parentName}\n");
+        //            txtbLog.ScrollToCaret();
+
+        //            client.DefaultRequestHeaders.Accept.Clear();
+        //            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //            ApiHelper.AuthenticateClient(client);
+
+        //            HttpResponseMessage serialResponse = await client.GetAsync(serialUrl);
+
+        //            if (serialResponse.StatusCode == (System.Net.HttpStatusCode)429)
+        //            {
+        //                txtbLog.SelectionColor = Color.Red;
+        //                txtbLog.AppendText("Error: Too Many Requests (429).\n");
+        //                if (serialResponse.Headers.TryGetValues("Retry-After", out var retryAfterValues))
+        //                    txtbLog.AppendText($"Retry-After: {retryAfterValues.FirstOrDefault()} seconds\n");
+        //                return;
+        //            }
+
+        //            serialResponse.EnsureSuccessStatusCode();
+        //            string serialResponseBody = await serialResponse.Content.ReadAsStringAsync();
+        //            var serialApiResponse = JsonConvert.DeserializeObject<JObject>(serialResponseBody);
+
+        //            if (serialApiResponse["value"] != null && serialApiResponse["value"].Any())
+        //            {
+        //                var serials = serialApiResponse["value"]
+        //                    .Where(s => s["SERIALSTATUSDES"]?.ToString() != "נסגרה" &&
+        //                                s["SERIALSTATUSDES"]?.ToString() != "קיט מלא" &&
+        //                                s["SERIALSTATUSDES"] != null &&
+        //                                s["REVNUM"] != null)
+        //                    .Select(s =>
+        //                    {
+        //                        // Extract the balance for the specific IPN we are looking for
+        //                        var kitItems = s["KITITEMS_SUBFORM"] as JArray;
+        //                        var matchingPart = kitItems?.FirstOrDefault(p => p["PARTNAME"]?.ToString() == originIPN);
+
+        //                        int? requiredQty = null;
+        //                        if (matchingPart != null && matchingPart["ABALANCE"] != null)
+        //                        {
+        //                            // Priority returns negative for requirements; flip sign to show positive requirement
+        //                            double rawBalance = matchingPart["ABALANCE"].Value<double>();
+        //                            requiredQty = (int)(rawBalance * -1);
+        //                        }
+
+        //                        return new SerialInfo
+        //                        {
+        //                            IPN = originIPN,
+        //                            SERIALNAME = s["SERIALNAME"]?.ToString(),
+        //                            PARENTIPN = parentName,
+        //                            SERIALDES = s["SERIALDES"]?.ToString(),
+        //                            REVNUM = s["REVNUM"]?.ToString(),
+        //                            RequiredQty = requiredQty // Set the int? property
+        //                        };
+        //                    })
+        //                    .ToList();
+
+        //                if (serials.Count == 0)
+        //                {
+        //                    txtbLog.SelectionColor = Color.Red;
+        //                    txtbLog.AppendText("No open Work Orders found!\n");
+        //                }
+        //                else
+        //                {
+        //                    txtbLog.SelectionColor = Color.Green;
+        //                    txtbLog.AppendText($"Found {serials.Count} open Work Orders.\n");
+        //                    DisplaySerials(serials);
+        //                }
+        //            }
+        //            else
+        //            {
+        //                txtbLog.SelectionColor = Color.Red;
+        //                txtbLog.AppendText($"No Work Orders found for: {parentName}.\n");
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            txtbLog.SelectionColor = Color.Red;
+        //            txtbLog.AppendText($"Error in FetchAndDisplaySerials: {ex.Message}\n");
+        //        }
+        //        txtbLog.ScrollToCaret();
+        //    }
+        //}
+
+
+
         private async Task FetchAndDisplaySerials(string parentName, string originIPN)
         {
-            // Updated URL to include KITITEMS_SUBFORM expansion for the specific Part and Balance
-            string serialUrl = $"{baseUrl}SERIAL?$filter=PARTNAME eq '{parentName}'" +
+            string escapedParent = Uri.EscapeDataString(parentName.Replace("'", "''"));
+            string escapedIpn = Uri.EscapeDataString(originIPN.Replace("'", "''"));
+            string statusClosed = Uri.EscapeDataString("נסגרה");
+            string statusFullKit = Uri.EscapeDataString("קיט מלא");
+
+            // Server-side filters:
+            // 1. Exclude closed ('נסגרה') and full-kit ('קיט מלא') work orders before expanding subforms
+            // 2. Filter KITITEMS_SUBFORM to the exact originIPN only
+            string serialUrl = $"{baseUrl}SERIAL?" +
+                               $"$filter=PARTNAME eq '{escapedParent}' and SERIALSTATUSDES ne '{statusClosed}' and SERIALSTATUSDES ne '{statusFullKit}'" +
                                $"&$select=SERIALNAME,SERIALDES,SERIALSTATUSDES,REVNUM" +
-                               $"&$expand=KITITEMS_SUBFORM($select=PARTNAME,ABALANCE)";
+                               $"&$expand=KITITEMS_SUBFORM($filter=PARTNAME eq '{escapedIpn}';$select=PARTNAME,ABALANCE)";
 
             using (HttpClient client = new HttpClient())
             {
@@ -447,15 +706,15 @@ namespace WH_Panel
                     string serialResponseBody = await serialResponse.Content.ReadAsStringAsync();
                     var serialApiResponse = JsonConvert.DeserializeObject<JObject>(serialResponseBody);
 
-                    if (serialApiResponse["value"] != null && serialApiResponse["value"].Any())
+                    if (serialApiResponse?["value"] != null && serialApiResponse["value"].Any())
                     {
                         var serials = serialApiResponse["value"]
                             .Where(s => s["SERIALSTATUSDES"]?.ToString() != "נסגרה" &&
                                         s["SERIALSTATUSDES"]?.ToString() != "קיט מלא" &&
                                         s["SERIALSTATUSDES"] != null &&
                                         s["REVNUM"] != null)
-                            .Select(s => {
-                                // Extract the balance for the specific IPN we are looking for
+                            .Select(s =>
+                            {
                                 var kitItems = s["KITITEMS_SUBFORM"] as JArray;
                                 var matchingPart = kitItems?.FirstOrDefault(p => p["PARTNAME"]?.ToString() == originIPN);
 
@@ -474,7 +733,7 @@ namespace WH_Panel
                                     PARENTIPN = parentName,
                                     SERIALDES = s["SERIALDES"]?.ToString(),
                                     REVNUM = s["REVNUM"]?.ToString(),
-                                    RequiredQty = requiredQty // Set the int? property
+                                    RequiredQty = requiredQty
                                 };
                             })
                             .ToList();
@@ -494,7 +753,7 @@ namespace WH_Panel
                     else
                     {
                         txtbLog.SelectionColor = Color.Red;
-                        txtbLog.AppendText($"No Work Orders found for: {parentName}.\n");
+                        txtbLog.AppendText($"No open Work Orders found for: {parentName}.\n");
                     }
                 }
                 catch (Exception ex)
@@ -505,6 +764,7 @@ namespace WH_Panel
                 txtbLog.ScrollToCaret();
             }
         }
+
 
         private void DisplaySerials(List<SerialInfo> serials)
         {
@@ -610,52 +870,221 @@ namespace WH_Panel
             TextBox txtb = (TextBox)sender;
             txtb.BackColor = Color.Gray;
         }
+        //private async void txtbSearchMFPN_KeyDown(object sender, KeyEventArgs e)
+        //{
+        //    if (e.KeyCode == Keys.Enter)
+        //    {
+        //        txtbSearchIPN.Clear();
+        //        dgwSerials.Rows.Clear();
+        //        string mfpn = txtbSearchMFPN.Text.Trim();
+        //        if (string.IsNullOrEmpty(mfpn))
+        //        {
+        //            MessageBox.Show("Please enter a valid MFPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //            return;
+        //        }
+        //        // Retrieve IPNs based on the MFPN
+        //        var ipns = await RetrieveIPNs(mfpn);
+        //        if (ipns.Count == 0)
+        //        {
+        //            txtbLog.SelectionColor = Color.Red;
+        //            txtbLog.AppendText("No IPNs found for the provided MFPN.\n");
+        //            txtbLog.ScrollToCaret();
+        //            return;
+        //        }
+        //        foreach (string ipn in ipns)
+        //        {
+        //            txtbLog.SelectionColor = Color.Yellow;
+        //            txtbLog.AppendText($"Fetching parent names for IPN: {ipn}\n");
+        //            txtbLog.ScrollToCaret();
+        //            // Retrieve all parent names for the IPN
+        //            var parentNames = await RetrieveParentNames(ipn);
+        //            if (parentNames.Count == 0)
+        //            {
+        //                // Removed duplicate logging here
+        //                continue;
+        //            }
+        //            foreach (string parentName in parentNames)
+        //            {
+        //                txtbLog.SelectionColor = Color.Yellow;
+        //                txtbLog.AppendText($"Fetching details for parent: {parentName}\n");
+        //                txtbLog.ScrollToCaret();
+        //                // Fetch and display serials for each parent IPN
+        //                await FetchAndDisplaySerials(parentName, ipn);
+        //                // Add a delay to avoid overloading the API
+        //                await Task.Delay(100); // 500 milliseconds delay
+        //            }
+        //        }
+        //    }
+        //}
+
+
         private async void txtbSearchMFPN_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
+            if (e.KeyCode != Keys.Enter)
+                return;
+
+            txtbSearchIPN.Clear();
+            dgwSerials.Rows.Clear();
+            string mfpn = txtbSearchMFPN.Text.Trim();
+            if (string.IsNullOrEmpty(mfpn))
             {
-                txtbSearchIPN.Clear();
-                dgwSerials.Rows.Clear();
-                string mfpn = txtbSearchMFPN.Text.Trim();
-                if (string.IsNullOrEmpty(mfpn))
-                {
-                    MessageBox.Show("Please enter a valid MFPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-                // Retrieve IPNs based on the MFPN
-                var ipns = await RetrieveIPNs(mfpn);
-                if (ipns.Count == 0)
-                {
-                    txtbLog.SelectionColor = Color.Red;
-                    txtbLog.AppendText("No IPNs found for the provided MFPN.\n");
-                    txtbLog.ScrollToCaret();
-                    return;
-                }
-                foreach (string ipn in ipns)
-                {
-                    txtbLog.SelectionColor = Color.Yellow;
-                    txtbLog.AppendText($"Fetching parent names for IPN: {ipn}\n");
-                    txtbLog.ScrollToCaret();
-                    // Retrieve all parent names for the IPN
-                    var parentNames = await RetrieveParentNames(ipn);
-                    if (parentNames.Count == 0)
-                    {
-                        // Removed duplicate logging here
-                        continue;
-                    }
-                    foreach (string parentName in parentNames)
-                    {
-                        txtbLog.SelectionColor = Color.Yellow;
-                        txtbLog.AppendText($"Fetching details for parent: {parentName}\n");
-                        txtbLog.ScrollToCaret();
-                        // Fetch and display serials for each parent IPN
-                        await FetchAndDisplaySerials(parentName, ipn);
-                        // Add a delay to avoid overloading the API
-                        await Task.Delay(100); // 500 milliseconds delay
-                    }
-                }
+                MessageBox.Show("Please enter a valid MFPN.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Retrieve and deduplicate IPNs based on the MFPN
+            var ipns = (await RetrieveIPNs(mfpn))
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Distinct()
+                .ToList();
+
+            if (ipns.Count == 0)
+            {
+                txtbLog.SelectionColor = Color.Red;
+                txtbLog.AppendText("No IPNs found for the provided MFPN.\n");
+                txtbLog.ScrollToCaret();
+                return;
+            }
+
+            foreach (string ipn in ipns)
+            {
+                txtbLog.SelectionColor = Color.Yellow;
+                txtbLog.AppendText($"Fetching parent names for IPN: {ipn}\n");
+                txtbLog.ScrollToCaret();
+
+                // Retrieve and deduplicate all parent names for the IPN
+                var uniqueParents = (await RetrieveParentNames(ipn))
+                    .Where(p => !string.IsNullOrWhiteSpace(p))
+                    .Distinct()
+                    .ToList();
+
+                if (uniqueParents.Count == 0)
+                    continue;
+
+                txtbLog.SelectionColor = Color.Yellow;
+                txtbLog.AppendText($"Found {uniqueParents.Count} unique parent(s) for {ipn}.\n");
+                txtbLog.ScrollToCaret();
+
+                // Batch all unique parents into a single OData SERIAL query (chunks of 15)
+                await FetchAndDisplaySerialsForParents(uniqueParents, ipn);
             }
         }
+
+
+        private static readonly HttpClient _httpClient = new HttpClient();
+
+        private async Task FetchAndDisplaySerialsForParents(IEnumerable<string> parentNames, string originIPN)
+        {
+            var uniqueParents = parentNames
+                .Where(p => !string.IsNullOrWhiteSpace(p))
+                .Distinct()
+                .ToList();
+
+            if (uniqueParents.Count == 0)
+                return;
+
+            string escapedIpn = Uri.EscapeDataString(originIPN.Replace("'", "''"));
+            string statusClosed = Uri.EscapeDataString("נסגרה");
+            string statusFullKit = Uri.EscapeDataString("קיט מלא");
+
+            var allSerials = new List<SerialInfo>();
+
+            // Batch parent IPNs in chunks of 15 to keep URL length safe while eliminating N+1 calls
+            const int batchSize = 15;
+            for (int i = 0; i < uniqueParents.Count; i += batchSize)
+            {
+                var batch = uniqueParents.Skip(i).Take(batchSize).ToList();
+                string parentOrClause = string.Join(" or ",
+                    batch.Select(p => $"PARTNAME eq '{Uri.EscapeDataString(p.Replace("'", "''"))}'"));
+
+                string serialUrl = $"{baseUrl}SERIAL?" +
+                                   $"$filter=({parentOrClause}) and SERIALSTATUSDES ne '{statusClosed}' and SERIALSTATUSDES ne '{statusFullKit}'" +
+                                   $"&$select=SERIALNAME,PARTNAME,SERIALDES,SERIALSTATUSDES,REVNUM" +
+                                   $"&$expand=KITITEMS_SUBFORM($filter=PARTNAME eq '{escapedIpn}';$select=PARTNAME,ABALANCE)";
+
+                try
+                {
+                    txtbLog.SelectionColor = Color.Yellow;
+                    txtbLog.AppendText($"Fetching serials and kit balances for {batch.Count} unique parent(s)...\n");
+                    txtbLog.ScrollToCaret();
+
+                    using (var request = new HttpRequestMessage(HttpMethod.Get, serialUrl))
+                    {
+                        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        string usedUser = ApiHelper.AuthenticateClient(request);
+
+                        HttpResponseMessage serialResponse = await _httpClient.SendAsync(request);
+
+                        if (serialResponse.StatusCode == (System.Net.HttpStatusCode)429)
+                        {
+                            txtbLog.SelectionColor = Color.Red;
+                            txtbLog.AppendText($"Error: Too Many Requests (429) on user {usedUser}.\n");
+                            if (serialResponse.Headers.TryGetValues("Retry-After", out var retryAfterValues))
+                                txtbLog.AppendText($"Retry-After: {retryAfterValues.FirstOrDefault()} seconds\n");
+                            return;
+                        }
+
+                        serialResponse.EnsureSuccessStatusCode();
+                        string serialResponseBody = await serialResponse.Content.ReadAsStringAsync();
+                        var serialApiResponse = JsonConvert.DeserializeObject<JObject>(serialResponseBody);
+
+                        if (serialApiResponse?["value"] != null && serialApiResponse["value"].Any())
+                        {
+                            var batchSerials = serialApiResponse["value"]
+                                .Where(s => s["SERIALSTATUSDES"]?.ToString() != "נסגרה" &&
+                                            s["SERIALSTATUSDES"]?.ToString() != "קיט מלא" &&
+                                            s["SERIALSTATUSDES"] != null &&
+                                            s["REVNUM"] != null)
+                                .Select(s =>
+                                {
+                                    var kitItems = s["KITITEMS_SUBFORM"] as JArray;
+                                    var matchingPart = kitItems?.FirstOrDefault(p => p["PARTNAME"]?.ToString() == originIPN);
+
+                                    int? requiredQty = null;
+                                    if (matchingPart != null && matchingPart["ABALANCE"] != null)
+                                    {
+                                        // Priority returns negative for requirements; flip sign to show positive requirement
+                                        double rawBalance = matchingPart["ABALANCE"].Value<double>();
+                                        requiredQty = (int)(rawBalance * -1);
+                                    }
+
+                                    return new SerialInfo
+                                    {
+                                        IPN = originIPN,
+                                        SERIALNAME = s["SERIALNAME"]?.ToString(),
+                                        PARENTIPN = s["PARTNAME"]?.ToString(),
+                                        SERIALDES = s["SERIALDES"]?.ToString(),
+                                        REVNUM = s["REVNUM"]?.ToString(),
+                                        RequiredQty = requiredQty
+                                    };
+                                });
+
+                            allSerials.AddRange(batchSerials);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    txtbLog.SelectionColor = Color.Red;
+                    txtbLog.AppendText($"Error in FetchAndDisplaySerialsForParents: {ex.Message}\n");
+                }
+            }
+
+            if (allSerials.Count == 0)
+            {
+                txtbLog.SelectionColor = Color.Red;
+                txtbLog.AppendText($"No open Work Orders found for IPN: {originIPN}.\n");
+            }
+            else
+            {
+                txtbLog.SelectionColor = Color.Green;
+                txtbLog.AppendText($"Found {allSerials.Count} open Work Order(s).\n");
+                DisplaySerials(allSerials);
+            }
+            txtbLog.ScrollToCaret();
+        }
+
+
         private async Task<string> RetrieveParentName(string partName)
         {
             string partUrl = $"{baseUrl}PART?$filter=PARTNAME eq '{partName}'&$expand=PARTPARENT_SUBFORM";
