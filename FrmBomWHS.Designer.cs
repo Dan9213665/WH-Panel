@@ -67,9 +67,11 @@
             // 
             groupBox1.Controls.Add(dataGridView1);
             groupBox1.Dock = DockStyle.Fill;
-            groupBox1.Location = new Point(3, 75);
+            groupBox1.Location = new Point(3, 100);
+            groupBox1.Margin = new Padding(3, 4, 3, 4);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1106, 426);
+            groupBox1.Padding = new Padding(3, 4, 3, 4);
+            groupBox1.Size = new Size(1265, 568);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Required Items";
@@ -100,11 +102,13 @@
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.Location = new Point(3, 19);
+            dataGridView1.Location = new Point(3, 24);
+            dataGridView1.Margin = new Padding(3, 4, 3, 4);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersWidth = 51;
             dataGridView1.RowTemplate.Height = 30;
-            dataGridView1.Size = new Size(1100, 404);
+            dataGridView1.Size = new Size(1259, 540);
             dataGridView1.TabIndex = 0;
             dataGridView1.CellClick += dataGridView1_CellClick;
             dataGridView1.SelectionChanged += dataGridView1_SelectionChanged;
@@ -119,13 +123,14 @@
             tableLayoutPanel1.Controls.Add(groupBox2, 0, 3);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 4;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 60F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            tableLayoutPanel1.Size = new Size(1112, 721);
+            tableLayoutPanel1.Size = new Size(1271, 961);
             tableLayoutPanel1.TabIndex = 1;
             // 
             // groupBox4
@@ -134,9 +139,11 @@
             groupBox4.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             groupBox4.Controls.Add(tableLayoutPanel6);
             groupBox4.Dock = DockStyle.Fill;
-            groupBox4.Location = new Point(3, 507);
+            groupBox4.Location = new Point(3, 676);
+            groupBox4.Margin = new Padding(3, 4, 3, 4);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(1106, 66);
+            groupBox4.Padding = new Padding(3, 4, 3, 4);
+            groupBox4.Size = new Size(1265, 88);
             groupBox4.TabIndex = 3;
             groupBox4.TabStop = false;
             groupBox4.Text = "Stock VIEW filtered by selected item";
@@ -159,11 +166,12 @@
             tableLayoutPanel6.Controls.Add(label15, 1, 0);
             tableLayoutPanel6.Controls.Add(btnFound, 3, 0);
             tableLayoutPanel6.Dock = DockStyle.Fill;
-            tableLayoutPanel6.Location = new Point(3, 19);
+            tableLayoutPanel6.Location = new Point(3, 24);
+            tableLayoutPanel6.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel6.Name = "tableLayoutPanel6";
             tableLayoutPanel6.RowCount = 1;
             tableLayoutPanel6.RowStyles.Add(new RowStyle());
-            tableLayoutPanel6.Size = new Size(1100, 44);
+            tableLayoutPanel6.Size = new Size(1259, 60);
             tableLayoutPanel6.TabIndex = 1;
             // 
             // button3
@@ -173,9 +181,10 @@
             button3.BackgroundImage = (Image)resources.GetObject("button3.BackgroundImage");
             button3.BackgroundImageLayout = ImageLayout.Zoom;
             button3.Dock = DockStyle.Fill;
-            button3.Location = new Point(3, 3);
+            button3.Location = new Point(3, 4);
+            button3.Margin = new Padding(3, 4, 3, 4);
             button3.Name = "button3";
-            button3.Size = new Size(177, 38);
+            button3.Size = new Size(203, 52);
             button3.TabIndex = 1;
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
@@ -185,9 +194,10 @@
             button4.AutoSize = true;
             button4.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button4.Dock = DockStyle.Fill;
-            button4.Location = new Point(735, 3);
+            button4.Location = new Point(839, 4);
+            button4.Margin = new Padding(3, 4, 3, 4);
             button4.Name = "button4";
-            button4.Size = new Size(177, 38);
+            button4.Size = new Size(203, 52);
             button4.TabIndex = 4;
             button4.Text = "FIlter Current WH stock ONLY";
             button4.UseVisualStyleBackColor = true;
@@ -199,9 +209,10 @@
             chkBlockInWHonly.Checked = true;
             chkBlockInWHonly.CheckState = CheckState.Checked;
             chkBlockInWHonly.Dock = DockStyle.Fill;
-            chkBlockInWHonly.Location = new Point(918, 3);
+            chkBlockInWHonly.Location = new Point(1048, 4);
+            chkBlockInWHonly.Margin = new Padding(3, 4, 3, 4);
             chkBlockInWHonly.Name = "chkBlockInWHonly";
-            chkBlockInWHonly.Size = new Size(179, 38);
+            chkBlockInWHonly.Size = new Size(208, 52);
             chkBlockInWHonly.TabIndex = 2;
             chkBlockInWHonly.Text = "LOCK IN WH ONLY";
             chkBlockInWHonly.TextAlign = ContentAlignment.MiddleCenter;
@@ -212,10 +223,11 @@
             // 
             textBox10.Dock = DockStyle.Fill;
             textBox10.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold);
-            textBox10.Location = new Point(369, 3);
+            textBox10.Location = new Point(421, 4);
+            textBox10.Margin = new Padding(3, 4, 3, 4);
             textBox10.Name = "textBox10";
             textBox10.ReadOnly = true;
-            textBox10.Size = new Size(177, 33);
+            textBox10.Size = new Size(203, 39);
             textBox10.TabIndex = 3;
             textBox10.TextAlign = HorizontalAlignment.Center;
             // 
@@ -224,9 +236,9 @@
             label15.AutoSize = true;
             label15.Dock = DockStyle.Fill;
             label15.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold);
-            label15.Location = new Point(186, 0);
+            label15.Location = new Point(212, 0);
             label15.Name = "label15";
-            label15.Size = new Size(177, 44);
+            label15.Size = new Size(203, 60);
             label15.TabIndex = 5;
             label15.Text = "BALANCE : ";
             label15.TextAlign = ContentAlignment.MiddleCenter;
@@ -236,9 +248,10 @@
             btnFound.BackColor = Color.LightGreen;
             btnFound.Dock = DockStyle.Fill;
             btnFound.Font = new Font("Microsoft Tai Le", 15.75F, FontStyle.Bold);
-            btnFound.Location = new Point(552, 3);
+            btnFound.Location = new Point(630, 4);
+            btnFound.Margin = new Padding(3, 4, 3, 4);
             btnFound.Name = "btnFound";
-            btnFound.Size = new Size(177, 38);
+            btnFound.Size = new Size(203, 52);
             btnFound.TabIndex = 6;
             btnFound.Text = "Found";
             btnFound.UseVisualStyleBackColor = false;
@@ -262,11 +275,12 @@
             tableLayoutPanel2.Controls.Add(button2, 6, 0);
             tableLayoutPanel2.Controls.Add(button5, 2, 0);
             tableLayoutPanel2.Dock = DockStyle.Fill;
-            tableLayoutPanel2.Location = new Point(3, 3);
+            tableLayoutPanel2.Location = new Point(3, 4);
+            tableLayoutPanel2.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 1;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Size = new Size(1106, 66);
+            tableLayoutPanel2.Size = new Size(1265, 88);
             tableLayoutPanel2.TabIndex = 1;
             // 
             // label1
@@ -275,7 +289,7 @@
             label1.Dock = DockStyle.Fill;
             label1.Location = new Point(3, 0);
             label1.Name = "label1";
-            label1.Size = new Size(215, 66);
+            label1.Size = new Size(247, 88);
             label1.TabIndex = 0;
             label1.Text = "Select WAREHOUSE";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -286,9 +300,10 @@
             comboBox1.Enabled = false;
             comboBox1.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(224, 3);
+            comboBox1.Location = new Point(256, 4);
+            comboBox1.Margin = new Padding(3, 4, 3, 4);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(325, 40);
+            comboBox1.Size = new Size(373, 49);
             comboBox1.TabIndex = 1;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
@@ -297,9 +312,10 @@
             button1.BackgroundImage = (Image)resources.GetObject("button1.BackgroundImage");
             button1.BackgroundImageLayout = ImageLayout.Zoom;
             button1.Dock = DockStyle.Fill;
-            button1.Location = new Point(885, 3);
+            button1.Location = new Point(1013, 4);
+            button1.Margin = new Padding(3, 4, 3, 4);
             button1.Name = "button1";
-            button1.Size = new Size(104, 60);
+            button1.Size = new Size(120, 80);
             button1.TabIndex = 2;
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
@@ -309,9 +325,10 @@
             btnFontIncrease.BackgroundImage = (Image)resources.GetObject("btnFontIncrease.BackgroundImage");
             btnFontIncrease.BackgroundImageLayout = ImageLayout.Stretch;
             btnFontIncrease.Dock = DockStyle.Fill;
-            btnFontIncrease.Location = new Point(665, 3);
+            btnFontIncrease.Location = new Point(761, 4);
+            btnFontIncrease.Margin = new Padding(3, 4, 3, 4);
             btnFontIncrease.Name = "btnFontIncrease";
-            btnFontIncrease.Size = new Size(104, 60);
+            btnFontIncrease.Size = new Size(120, 80);
             btnFontIncrease.TabIndex = 3;
             btnFontIncrease.UseVisualStyleBackColor = true;
             btnFontIncrease.Click += btnFontIncrease_Click;
@@ -321,9 +338,10 @@
             btnFontDecrease.BackgroundImage = (Image)resources.GetObject("btnFontDecrease.BackgroundImage");
             btnFontDecrease.BackgroundImageLayout = ImageLayout.Stretch;
             btnFontDecrease.Dock = DockStyle.Fill;
-            btnFontDecrease.Location = new Point(775, 3);
+            btnFontDecrease.Location = new Point(887, 4);
+            btnFontDecrease.Margin = new Padding(3, 4, 3, 4);
             btnFontDecrease.Name = "btnFontDecrease";
-            btnFontDecrease.Size = new Size(104, 60);
+            btnFontDecrease.Size = new Size(120, 80);
             btnFontDecrease.TabIndex = 4;
             btnFontDecrease.UseVisualStyleBackColor = true;
             btnFontDecrease.Click += btnFontDecrease_Click;
@@ -333,9 +351,10 @@
             button2.BackgroundImage = (Image)resources.GetObject("button2.BackgroundImage");
             button2.BackgroundImageLayout = ImageLayout.Stretch;
             button2.Dock = DockStyle.Fill;
-            button2.Location = new Point(995, 3);
+            button2.Location = new Point(1139, 4);
+            button2.Margin = new Padding(3, 4, 3, 4);
             button2.Name = "button2";
-            button2.Size = new Size(108, 60);
+            button2.Size = new Size(123, 80);
             button2.TabIndex = 5;
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
@@ -345,9 +364,10 @@
             button5.BackgroundImage = (Image)resources.GetObject("button5.BackgroundImage");
             button5.BackgroundImageLayout = ImageLayout.Zoom;
             button5.Dock = DockStyle.Fill;
-            button5.Location = new Point(555, 3);
+            button5.Location = new Point(635, 4);
+            button5.Margin = new Padding(3, 4, 3, 4);
             button5.Name = "button5";
-            button5.Size = new Size(104, 60);
+            button5.Size = new Size(120, 80);
             button5.TabIndex = 6;
             button5.UseVisualStyleBackColor = true;
             button5.Click += button5_Click;
@@ -356,9 +376,11 @@
             // 
             groupBox2.Controls.Add(dataGridView2);
             groupBox2.Dock = DockStyle.Fill;
-            groupBox2.Location = new Point(3, 579);
+            groupBox2.Location = new Point(3, 772);
+            groupBox2.Margin = new Padding(3, 4, 3, 4);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1106, 139);
+            groupBox2.Padding = new Padding(3, 4, 3, 4);
+            groupBox2.Size = new Size(1265, 185);
             groupBox2.TabIndex = 2;
             groupBox2.TabStop = false;
             groupBox2.Text = "WH STOCK status for selected item";
@@ -387,19 +409,22 @@
             dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
             dataGridView2.DefaultCellStyle = dataGridViewCellStyle6;
             dataGridView2.Dock = DockStyle.Fill;
-            dataGridView2.Location = new Point(3, 19);
+            dataGridView2.Location = new Point(3, 24);
+            dataGridView2.Margin = new Padding(3, 4, 3, 4);
             dataGridView2.Name = "dataGridView2";
             dataGridView2.ReadOnly = true;
-            dataGridView2.Size = new Size(1100, 117);
+            dataGridView2.RowHeadersWidth = 51;
+            dataGridView2.Size = new Size(1259, 157);
             dataGridView2.TabIndex = 0;
             // 
             // FrmBomWHS
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1112, 721);
+            ClientSize = new Size(1271, 961);
             Controls.Add(tableLayoutPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FrmBomWHS";
             StartPosition = FormStartPosition.CenterParent;
             Text = "FrmBomWHS";

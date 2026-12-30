@@ -686,57 +686,136 @@ namespace WH_Panel
             dataGridView2.Update();
             SetSTOCKiewColumsOrder();
         }
+        //private DataView createFilteredInStockDataview()
+        //{
+        //    List<WHitem> inWHstock = new List<WHitem>();
+        //    for (int i = 0; i < dataGridView2.RowCount; i++)
+        //    {
+        //        int res = 0;
+        //        int toStk;
+        //        bool stk = int.TryParse(dataGridView2.Rows[i].Cells[dataGridView2.Columns["Stock"].Index].Value.ToString(), out res);
+        //        if (stk)
+        //        {
+        //            toStk = res;
+        //        }
+        //        else
+        //        {
+        //            toStk = 0;
+        //        }
+        //        WHitem wHitemABC = new WHitem()
+        //        {
+        //            IPN = dataGridView2.Rows[i].Cells[dataGridView2.Columns["IPN"].Index].Value.ToString(),
+        //            Manufacturer = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Manufacturer"].Index].Value.ToString(),
+        //            MFPN = dataGridView2.Rows[i].Cells[dataGridView2.Columns["MFPN"].Index].Value.ToString(),
+        //            Description = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Description"].Index].Value.ToString(),
+        //            Stock = toStk,
+        //            Updated_on = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Updated_on"].Index].Value.ToString(),
+        //            Comments = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Comments"].Index].Value.ToString(),
+        //            Source_Requester = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Source_Requester"].Index].Value.ToString()
+        //        };
+        //        inWHstock.Add(wHitemABC);
+        //    }
+
+        //    var negativeQtys = inWHstock.Where(item => item.Stock < 0).ToList();
+        //    var positiveQtys = inWHstock.Where(item => item.Stock > 0).ToList();
+        //    foreach (var negQty in negativeQtys.ToList())
+        //    {
+        //        foreach (var posQty in positiveQtys.ToList())
+        //        {
+        //            if (Math.Abs(negQty.Stock) == posQty.Stock)
+        //            {
+        //                positiveQtys.Remove(posQty);
+        //                break;
+        //            }
+        //        }
+        //    }
+        //    var inWHdata = positiveQtys.AsEnumerable();
+        //    var inWHTable = new DataTable();
+        //    using (var reader = ObjectReader.Create(inWHdata))
+        //    {
+        //        inWHTable.Load(reader);
+        //    }
+        //    var dv = inWHTable.DefaultView;
+        //    return dv;
+        //}
+
         private DataView createFilteredInStockDataview()
         {
             List<WHitem> inWHstock = new List<WHitem>();
+
+            // Cache column indices once outside the loop for cleaner and faster access
+            int colIPN = dataGridView2.Columns["IPN"].Index;
+            int colManufacturer = dataGridView2.Columns["Manufacturer"].Index;
+            int colMFPN = dataGridView2.Columns["MFPN"].Index;
+            int colDescription = dataGridView2.Columns["Description"].Index;
+            int colStock = dataGridView2.Columns["Stock"].Index;
+            int colUpdatedOn = dataGridView2.Columns["Updated_on"].Index;
+            int colComments = dataGridView2.Columns["Comments"].Index;
+            int colSourceRequester = dataGridView2.Columns["Source_Requester"].Index;
+
             for (int i = 0; i < dataGridView2.RowCount; i++)
             {
-                int res = 0;
-                int toStk;
-                bool stk = int.TryParse(dataGridView2.Rows[i].Cells[dataGridView2.Columns["Stock"].Index].Value.ToString(), out res);
-                if (stk)
-                {
-                    toStk = res;
-                }
-                else
-                {
-                    toStk = 0;
-                }
+                var row = dataGridView2.Rows[i];
+                if (row.IsNewRow) continue;
+
+                int toStk = int.TryParse(row.Cells[colStock].Value?.ToString(), out int res) ? res : 0;
+
                 WHitem wHitemABC = new WHitem()
                 {
-                    IPN = dataGridView2.Rows[i].Cells[dataGridView2.Columns["IPN"].Index].Value.ToString(),
-                    Manufacturer = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Manufacturer"].Index].Value.ToString(),
-                    MFPN = dataGridView2.Rows[i].Cells[dataGridView2.Columns["MFPN"].Index].Value.ToString(),
-                    Description = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Description"].Index].Value.ToString(),
+                    IPN = row.Cells[colIPN].Value?.ToString() ?? string.Empty,
+                    Manufacturer = row.Cells[colManufacturer].Value?.ToString() ?? string.Empty,
+                    MFPN = row.Cells[colMFPN].Value?.ToString() ?? string.Empty,
+                    Description = row.Cells[colDescription].Value?.ToString() ?? string.Empty,
                     Stock = toStk,
-                    Updated_on = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Updated_on"].Index].Value.ToString(),
-                    Comments = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Comments"].Index].Value.ToString(),
-                    Source_Requester = dataGridView2.Rows[i].Cells[dataGridView2.Columns["Source_Requester"].Index].Value.ToString()
+                    Updated_on = row.Cells[colUpdatedOn].Value?.ToString() ?? string.Empty,
+                    Comments = row.Cells[colComments].Value?.ToString() ?? string.Empty,
+                    Source_Requester = row.Cells[colSourceRequester].Value?.ToString() ?? string.Empty
                 };
                 inWHstock.Add(wHitemABC);
             }
-            var negativeQtys = inWHstock.Where(item => item.Stock < 0).ToList();
-            var positiveQtys = inWHstock.Where(item => item.Stock > 0).ToList();
-            foreach (var negQty in negativeQtys.ToList())
+
+            // Helper to safely parse timestamps
+            DateTime ParseDate(string s) =>
+                DateTime.TryParse(s, out var dt) ? dt : DateTime.MinValue;
+
+            // Sort chronologically (oldest first) and actually assign the result
+            var sorted = inWHstock
+                .OrderBy(item => ParseDate(item.Updated_on))
+                .ToList();
+
+            var positiveQtys = sorted.Where(item => item.Stock > 0).ToList();
+            var negativeQtys = sorted.Where(item => item.Stock < 0).ToList();
+
+            // Consume the oldest matching receipt for the same IPN (FIFO)
+            foreach (var neg in negativeQtys)
             {
-                foreach (var posQty in positiveQtys.ToList())
+                var negDate = ParseDate(neg.Updated_on);
+                var match = positiveQtys.FirstOrDefault(pos =>
+                    pos.IPN == neg.IPN &&
+                    pos.Stock == Math.Abs(neg.Stock) &&
+                    ParseDate(pos.Updated_on) <= negDate);
+
+                if (match != null)
                 {
-                    if (Math.Abs(negQty.Stock) == posQty.Stock)
-                    {
-                        positiveQtys.Remove(posQty);
-                        break;
-                    }
+                    positiveQtys.Remove(match);
                 }
             }
-            var inWHdata = positiveQtys.AsEnumerable();
+
+            // Return remaining in-stock items ordered newest first
+            var inWHdata = positiveQtys
+                .OrderByDescending(item => ParseDate(item.Updated_on))
+                .ToList();
+
             var inWHTable = new DataTable();
             using (var reader = ObjectReader.Create(inWHdata))
             {
                 inWHTable.Load(reader);
             }
-            var dv = inWHTable.DefaultView;
-            return dv;
+
+            return inWHTable.DefaultView;
         }
+
+
         private void chkBlockInWHonly_CheckedChanged(object sender, EventArgs e)
         {
             System.Windows.Forms.CheckBox chk = (System.Windows.Forms.CheckBox)sender;

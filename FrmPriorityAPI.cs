@@ -1505,40 +1505,119 @@ namespace WH_Panel
         }
 
 
-        private void txtbInputQty_KeyDown(object sender, KeyEventArgs e)
+        //private void txtbInputQty_KeyDown(object sender, KeyEventArgs e)
+        //{
+        //    if (e.KeyCode == Keys.Enter)
+        //    {
+        //        string ipn = txtbInputIPN.Text.Trim();
+        //        string prefix = txtbPrefix.Text.Trim();
+
+        //        // Validate: check only the first 3 characters of IPN
+        //        if (ipn.Length < 3 || !ipn.Substring(0, 3).Equals(prefix, StringComparison.OrdinalIgnoreCase))
+        //        {
+        //            MessageBox.Show($"IPN must start with '{prefix}'.\n Current IPN: '{ipn}' \n Incorrect WAREHOUSE selected !", "Incorrect WAREHOUSE selected !", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+        //            btnClearFields_Click(sender, e);
+        //            cmbWarehouseList.DroppedDown = true;
+        //            return;
+        //        }
+
+        //        // Call the button1_Click method programmatically
+        //        if (chkbNoSticker.Checked)
+        //        {
+        //            btnMFG_Click(sender, e);
+        //        }
+        //        else
+        //        {
+        //            btnMFG_Click(sender, e);
+        //            if (!tbtOUT.Checked)
+        //            {
+
+        //                btnPrintSticker_Click(sender, e);
+
+        //            }
+        //        }
+        //    }
+        //}
+
+        //private async void txtbInputQty_KeyDown(object sender, KeyEventArgs e)
+        //{
+        //    if (e.KeyCode == Keys.Enter)
+        //    {
+        //        e.SuppressKeyPress = true; // prevents double-scan / ding on Enter
+
+        //        string ipn = txtbInputIPN.Text.Trim();
+        //        string prefix = txtbPrefix.Text.Trim();
+
+        //        if (ipn.Length < 3 || !ipn.Substring(0, 3).Equals(prefix, StringComparison.OrdinalIgnoreCase))
+        //        {
+        //            MessageBox.Show($"IPN must start with '{prefix}'.\n Current IPN: '{ipn}' \n Incorrect WAREHOUSE selected !", "Incorrect WAREHOUSE selected !", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //            btnClearFields_Click(sender, e);
+        //            cmbWarehouseList.DroppedDown = true;
+        //            return;
+        //        }
+
+        //        bool inserted = await SubmitMfgAsync();
+        //        if (inserted && !chkbNoSticker.Checked && !tbtOUT.Checked)
+        //        {
+        //            btnPrintSticker_Click(sender, e);
+        //        }
+        //    }
+        //}
+        private PR_PART _pendingStickerPart;
+        private async void txtbInputQty_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
+                e.SuppressKeyPress = true; // prevents double-scan / ding on Enter
+
                 string ipn = txtbInputIPN.Text.Trim();
                 string prefix = txtbPrefix.Text.Trim();
 
-                // Validate: check only the first 3 characters of IPN
                 if (ipn.Length < 3 || !ipn.Substring(0, 3).Equals(prefix, StringComparison.OrdinalIgnoreCase))
                 {
                     MessageBox.Show($"IPN must start with '{prefix}'.\n Current IPN: '{ipn}' \n Incorrect WAREHOUSE selected !", "Incorrect WAREHOUSE selected !", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
                     btnClearFields_Click(sender, e);
                     cmbWarehouseList.DroppedDown = true;
                     return;
                 }
 
-                // Call the button1_Click method programmatically
-                if (chkbNoSticker.Checked)
+                _pendingStickerPart = null;
+                if (!chkbNoSticker.Checked && !tbtOUT.Checked)
                 {
-                    btnMFG_Click(sender, e);
+                    if (string.IsNullOrEmpty(txtbInputMFPN.Text) ||
+                        string.IsNullOrEmpty(txtbPartDescription.Text) ||
+                        string.IsNullOrEmpty(txtbManufacturer.Text) ||
+                        !int.TryParse(txtbInputQty.Text.Trim(), out int qty) ||
+                        qty <= 0)
+                    {
+                        MessageBox.Show("Please ensure all fields are filled in correctly before printing.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    _pendingStickerPart = new PR_PART
+                    {
+                        PARTNAME = ipn,
+                        MNFPARTNAME = txtbInputMFPN.Text.Trim(),
+                        PARTDES = txtbPartDescription.Text.Trim(),
+                        MNFNAME = txtbManufacturer.Text.Trim(),
+                        QTY = qty
+                    };
+                }
+
+                bool inserted = await SubmitMfgAsync();
+                if (inserted && !chkbNoSticker.Checked && !tbtOUT.Checked)
+                {
+                    btnPrintSticker_Click(sender, e);
                 }
                 else
                 {
-                    btnMFG_Click(sender, e);
-                    if (!tbtOUT.Checked)
-                    {
-
-                        btnPrintSticker_Click(sender, e);
-
-                    }
+                    _pendingStickerPart = null;
                 }
             }
         }
+
+
         private void textBox5_KeyPress(object sender, KeyPressEventArgs e)
         {
             // Allow only digits and control keys (like backspace)
@@ -1551,36 +1630,72 @@ namespace WH_Panel
         {
             //
         }
+        //private void btnPrintSticker_Click(object sender, EventArgs e)
+        //{
+        //    // Validate the required fields
+        //    if (string.IsNullOrEmpty(txtbInputMFPN.Text) ||
+        //        string.IsNullOrEmpty(txtbPartDescription.Text) ||
+        //        string.IsNullOrEmpty(txtbManufacturer.Text) ||
+        //        string.IsNullOrEmpty(txtbInputQty.Text) ||
+        //        !int.TryParse(txtbInputQty.Text, out int qty) ||
+        //        qty <= 0)
+        //    {
+        //        MessageBox.Show("Please ensure all fields are filled in correctly before printing.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //        return;
+        //    }
+        //    // Create a PR_PART object with the data from the textboxes
+        //    PR_PART part = new PR_PART
+        //    {
+        //        PARTNAME = txtbInputIPN.Text,
+        //        MNFPARTNAME = txtbInputMFPN.Text,
+        //        PARTDES = txtbPartDescription.Text,
+        //        MNFNAME = txtbManufacturer.Text,
+        //        QTY = qty // Set the QTY from textBox5
+        //    };
+        //    // Call the printSticker method
+        //    if (canPrint)
+        //    {
+
+        //        printSticker(part);
+        //        flpSerials.Controls.Clear();
+        //    }
+
+        //}
+
         private void btnPrintSticker_Click(object sender, EventArgs e)
         {
-            // Validate the required fields
-            if (string.IsNullOrEmpty(txtbInputMFPN.Text) ||
-                string.IsNullOrEmpty(txtbPartDescription.Text) ||
-                string.IsNullOrEmpty(txtbManufacturer.Text) ||
-                string.IsNullOrEmpty(txtbInputQty.Text) ||
-                !int.TryParse(txtbInputQty.Text, out int qty) ||
-                qty <= 0)
+            PR_PART part = _pendingStickerPart;
+
+            if (part == null)
             {
-                MessageBox.Show("Please ensure all fields are filled in correctly before printing.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                if (string.IsNullOrEmpty(txtbInputMFPN.Text) ||
+                    string.IsNullOrEmpty(txtbPartDescription.Text) ||
+                    string.IsNullOrEmpty(txtbManufacturer.Text) ||
+                    string.IsNullOrEmpty(txtbInputQty.Text) ||
+                    !int.TryParse(txtbInputQty.Text, out int qty) ||
+                    qty <= 0)
+                {
+                    MessageBox.Show("Please ensure all fields are filled in correctly before printing.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                part = new PR_PART
+                {
+                    PARTNAME = txtbInputIPN.Text,
+                    MNFPARTNAME = txtbInputMFPN.Text,
+                    PARTDES = txtbPartDescription.Text,
+                    MNFNAME = txtbManufacturer.Text,
+                    QTY = qty
+                };
             }
-            // Create a PR_PART object with the data from the textboxes
-            PR_PART part = new PR_PART
-            {
-                PARTNAME = txtbInputIPN.Text,
-                MNFPARTNAME = txtbInputMFPN.Text,
-                PARTDES = txtbPartDescription.Text,
-                MNFNAME = txtbManufacturer.Text,
-                QTY = qty // Set the QTY from textBox5
-            };
-            // Call the printSticker method
+
             if (canPrint)
             {
-
                 printSticker(part);
                 flpSerials.Controls.Clear();
             }
 
+            _pendingStickerPart = null;
         }
         private async void txtbInputMFPN_KeyDown(object sender, KeyEventArgs e, TextBox lastInput)
         {
@@ -5067,9 +5182,10 @@ namespace WH_Panel
         }
 
         public bool canPrint = false;
+
         //private async void btnMFG_Click(object sender, EventArgs e)
         //{
-        //    canPrint=false;
+        //    canPrint = false;
         //    if (cmbWarehouseList.SelectedItem != null && txtbInputIPN.Text != string.Empty && txtbInputMFPN.Text != string.Empty && txtbPartDescription.Text != string.Empty && txtbManufacturer.Text != string.Empty && int.Parse(txtbInputQty.Text) > 0 && int.Parse(txtbInputQty.Text) <= 50000)
         //    {
         //        string selectedWarehouseName = cmbWarehouseList.SelectedItem.ToString().Split(' ')[0];
@@ -5080,6 +5196,7 @@ namespace WH_Panel
         //            string _OWNERLOGIN = ""; //"Yuri_G";
         //            string _SUPNAME = string.Empty;
         //            string _ORDNAME = string.Empty;
+        //            int? _OLINE = null;
         //            if (rbtIN.Checked)
         //            {
         //                if (txtbINdoc.Text == string.Empty)
@@ -5092,7 +5209,7 @@ namespace WH_Panel
         //                {
         //                    _BOOKNUM = txtbINdoc.Text;
         //                    _SUPNAME = "CLIENT";
-        //                    canPrint= true;
+        //                    canPrint = true;
         //                }
         //            }
         //            else if (tbtOUT.Checked)
@@ -5116,58 +5233,67 @@ namespace WH_Panel
         //                canPrint = true;
         //            }
 
-
         //            else if (rbtFTK.Checked)
         //            {
         //                _BOOKNUM = txtbINdoc.Text;
         //                _SUPNAME = null;
 
-        //                //var selectedPO = flpOpenPOs.Controls
-        //                //        .OfType<CheckBox>()
-        //                //        .Where(cb => cb.Checked)
-        //                //        .Select(cb => cb.Tag)
-        //                //        .Cast<dynamic>()  // since you stored an anonymous object
-        //                //        .FirstOrDefault();
+        //                var selectedCheckBoxes = flpOpenPOs.Controls
+        //                                                   .OfType<System.Windows.Forms.CheckBox>()
+        //                                                   .Where(cb => cb.Checked)
+        //                                                   .ToList();
 
-        //                var checkedBoxes = flpOpenPOs.Controls
-        //                                   .OfType<CheckBox>()
-        //                                   .Where(cb => cb.Checked)
-        //                                   .ToList();
-
-        //                if (checkedBoxes.Count > 1)
+        //                if (selectedCheckBoxes.Count == 0)
         //                {
-        //                    MessageBox.Show("Please select only one Purchase Order.", "Multiple Selection");
+        //                    MessageBox.Show("Please select a purchase order.", "No Selection",
+        //                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
         //                    return;
         //                }
 
-        //                var selectedPO = checkedBoxes.FirstOrDefault()?.Tag as dynamic;
+        //                if (selectedCheckBoxes.Count > 1)
+        //                {
+        //                    MessageBox.Show("Please select only one Purchase Order.", "Multiple Selection",
+        //                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        //                    return;
+        //                }
+
+        //                // Safely extract Tag as dynamic without pattern matching
+        //                dynamic selectedPO = selectedCheckBoxes[0].Tag;
 
         //                if (selectedPO != null)
         //                {
-        //                    _ORDNAME = selectedPO.OrdName;
-        //                    canPrint=true;
+        //                    // <--- ADD THIS LOG TO VERIFY EXTRACTION --->
+        //                    AppendLog($"[DEBUG SELECT] UI Text: '{selectedCheckBoxes[0].Text}' | Extracted OrdName: {selectedPO.OrdName}, OLINE: {selectedPO.OLINE}");
+        //                    _ORDNAME = Convert.ToString(selectedPO.OrdName);
+        //                    _OLINE = Convert.ToInt32(selectedPO.OLINE);
+        //                    canPrint = true;
         //                }
         //                else
         //                {
-        //                    MessageBox.Show("Please select a purchase order.", "No Selection",
-        //                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+        //                    MessageBox.Show("Selected item does not contain valid PO data.", "Data Error",
+        //                                    MessageBoxButtons.OK, MessageBoxIcon.Error);
         //                    return;
         //                }
-
         //            }
-        //            if (tbtOUT.Checked)
+
+        //            // --- START OF SAFE DISPATCH BLOCK ---
+        //            try
         //            {
-        //                // Create a new TDocument object for outgoing transactions
-        //                TDocument documentT = new TDocument
+        //                // Freeze fields right before initiating network activity
+        //                SetInputLockState(true);
+
+        //                if (tbtOUT.Checked)
         //                {
-        //                    USERLOGIN = _OWNERLOGIN,
-        //                    TYPE = "T", // Set the document type
-        //                    CURDATE = DateTimeOffset.UtcNow,
-        //                    WARHSNAME = selectedWarehouse.WARHSNAME,
-        //                    BOOKNUM = _BOOKNUM, // Set the supplier number
-        //                    TOWARHSNAME = "Flr",
-        //                    TRANSORDER_T_SUBFORM = new List<TransOrder>
+        //                    // Create a new TDocument object for outgoing transactions
+        //                    TDocument documentT = new TDocument
+        //                    {
+        //                        USERLOGIN = _OWNERLOGIN,
+        //                        TYPE = "T", // Set the document type
+        //                        CURDATE = DateTimeOffset.UtcNow,
+        //                        WARHSNAME = selectedWarehouse.WARHSNAME,
+        //                        BOOKNUM = _BOOKNUM, // Set the supplier number
+        //                        TOWARHSNAME = "Flr",
+        //                        TRANSORDER_T_SUBFORM = new List<TransOrder>
         //                {
         //                    new TransOrder
         //                    {
@@ -5177,36 +5303,61 @@ namespace WH_Panel
         //                        UNITNAME = "יח'"
         //                    }
         //                }
-        //                };
-        //                await WarehouseService.TransfertDocumentAsync(documentT, this, settings);
-        //            }
-        //            else
-        //            {
-
-
-        //                // Create a new Document object for incoming and manufacturing transactions
-        //                Document Pdocument = new Document
+        //                    };
+        //                    await WarehouseService.TransfertDocumentAsync(documentT, this, settings);
+        //                }
+        //                else
         //                {
-        //                    //USERLOGIN = _OWNERLOGIN,
-        //                    TYPE = "P", // Set the document type
-        //                    CURDATE = DateTimeOffset.UtcNow,
-        //                    SUPNAME = _SUPNAME, // Set the supplier name
-        //                    BOOKNUM = _BOOKNUM, // Set the supplier number
-        //                    ORDNAME = _ORDNAME,
-        //                    TOWARHSNAME = selectedWarehouse.WARHSNAME,
-        //                    TRANSORDER_P_SUBFORM = new List<TransOrder>
-        //                        {
-        //                            new TransOrder
-        //                            {
-        //                                PARTNAME = txtbInputIPN.Text,
-        //                                QUANT = int.Parse(txtbInputQty.Text),
-        //                                PACKCODE = cmbPackCode.SelectedItem != null ? cmbPackCode.SelectedItem.ToString() : "Bag",
-        //                                UNITNAME = "יח'"
-        //                            }
-        //                        }
-        //                };
-        //                await WarehouseService.InsertDocumentAsync(Pdocument, this, settings);
+        //                    // Create a new Document object for incoming and manufacturing transactions
+        //                    Document Pdocument = new Document
+        //                    {
+        //                        TYPE = "P", // Set the document type
+        //                        CURDATE = DateTimeOffset.UtcNow,
+        //                        SUPNAME = _SUPNAME, // Set the supplier name
+        //                        BOOKNUM = _BOOKNUM, // Set the supplier number
+        //                        ORDNAME = _ORDNAME,
+        //                        TOWARHSNAME = selectedWarehouse.WARHSNAME,
+        //                        TRANSORDER_P_SUBFORM = new List<TransOrder>
+        //                {
+        //                    new TransOrder
+        //                    {
+        //                        PARTNAME = txtbInputIPN.Text,
+        //                        QUANT = int.Parse(txtbInputQty.Text),
+        //                        OKLINE = _OLINE,
+        //                        PACKCODE = cmbPackCode.SelectedItem != null ? cmbPackCode.SelectedItem.ToString() : "Bag",
+        //                        UNITNAME = "יח'"
+        //                    }
+        //                }
+        //                    };
+        //                    await WarehouseService.InsertDocumentAsync(Pdocument, this, settings);
+        //                }
+
+
         //            }
+        //            catch (Exception ex)
+        //            {
+        //                // Captures an unhandled thread crash or UI exception context 
+        //                AppendLog($"UI execution encountered an issue: {ex.Message}\n", Color.Red);
+        //            }
+        //            finally
+        //            {
+        //                // This ALWAYS triggers when the awaits return or fail.
+        //                // It cleanly unfreezes input states without risk of lockouts.
+        //                SetInputLockState(false);
+        //                // 2. Schedule focus after the UI message queue completes control state updates
+        //                this.BeginInvoke(new System.Action(() =>
+        //                {
+        //                    if (lastUserInput != null && lastUserInput.CanFocus)
+        //                    {
+        //                        lastUserInput.Focus();
+        //                        if (lastUserInput is TextBox tb)
+        //                        {
+        //                            tb.SelectAll(); // Convenient for barcode scanners/rapid entry
+        //                        }
+        //                    }
+        //                }));
+        //            }
+        //            // --- END OF SAFE DISPATCH BLOCK ---
         //        }
         //        else
         //        {
@@ -5222,218 +5373,180 @@ namespace WH_Panel
 
         private async void btnMFG_Click(object sender, EventArgs e)
         {
+            await SubmitMfgAsync();
+        }
+
+        private async Task<bool> SubmitMfgAsync()
+        {
             canPrint = false;
-            if (cmbWarehouseList.SelectedItem != null && txtbInputIPN.Text != string.Empty && txtbInputMFPN.Text != string.Empty && txtbPartDescription.Text != string.Empty && txtbManufacturer.Text != string.Empty && int.Parse(txtbInputQty.Text) > 0 && int.Parse(txtbInputQty.Text) <= 50000)
+
+            if (!int.TryParse(txtbInputQty.Text, out int qty) || qty <= 0 || qty > 50000)
             {
-                string selectedWarehouseName = cmbWarehouseList.SelectedItem.ToString().Split(' ')[0];
-                var selectedWarehouse = loadedWareHouses.FirstOrDefault(w => w.WARHSNAME == selectedWarehouseName);
-                if (selectedWarehouse != null)
+                MessageBox.Show("Please check data fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            if (cmbWarehouseList.SelectedItem == null || string.IsNullOrEmpty(txtbInputIPN.Text) ||
+                string.IsNullOrEmpty(txtbInputMFPN.Text) || string.IsNullOrEmpty(txtbPartDescription.Text) ||
+                string.IsNullOrEmpty(txtbManufacturer.Text))
+            {
+                MessageBox.Show("Please check data fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            string selectedWarehouseName = cmbWarehouseList.SelectedItem.ToString().Split(' ')[0];
+            var selectedWarehouse = loadedWareHouses.FirstOrDefault(w => w.WARHSNAME == selectedWarehouseName);
+            if (selectedWarehouse == null)
+            {
+                MessageBox.Show("Selected warehouse not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            string _BOOKNUM = string.Empty;
+            string _OWNERLOGIN = "";
+            string _SUPNAME = string.Empty;
+            string _ORDNAME = string.Empty;
+            int? _OLINE = null;
+            bool allowPrintOnSuccess = false;
+
+            if (rbtIN.Checked)
+            {
+                if (string.IsNullOrEmpty(txtbINdoc.Text))
                 {
-                    string _BOOKNUM = string.Empty;
-                    string _OWNERLOGIN = ""; //"Yuri_G";
-                    string _SUPNAME = string.Empty;
-                    string _ORDNAME = string.Empty;
-                    int? _OLINE = null;
-                    if (rbtIN.Checked)
+                    MessageBox.Show("Please enter the supplier document description", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    txtbINdoc.Focus();
+                    return false;
+                }
+                _BOOKNUM = txtbINdoc.Text;
+                _SUPNAME = "CLIENT";
+                allowPrintOnSuccess = true;
+            }
+            else if (tbtOUT.Checked)
+            {
+                if (string.IsNullOrEmpty(txtbOUT.Text))
+                {
+                    MessageBox.Show("Please enter the requester", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    txtbOUT.Focus();
+                    return false;
+                }
+                _BOOKNUM = txtbOUT.Text;
+                _SUPNAME = "***";
+            }
+            else if (rbtMFG.Checked)
+            {
+                _BOOKNUM = "MFG";
+                _SUPNAME = "MFG";
+                allowPrintOnSuccess = true;
+            }
+            else if (rbtFTK.Checked)
+            {
+                _BOOKNUM = txtbINdoc.Text;
+                _SUPNAME = null;
+
+                var selectedCheckBoxes = flpOpenPOs.Controls
+                    .OfType<System.Windows.Forms.CheckBox>()
+                    .Where(cb => cb.Checked)
+                    .ToList();
+
+                if (selectedCheckBoxes.Count == 0)
+                {
+                    MessageBox.Show("Please select a purchase order.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+                if (selectedCheckBoxes.Count > 1)
+                {
+                    MessageBox.Show("Please select only one Purchase Order.", "Multiple Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                dynamic selectedPO = selectedCheckBoxes[0].Tag;
+                if (selectedPO == null)
+                {
+                    MessageBox.Show("Selected item does not contain valid PO data.", "Data Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+
+                AppendLog($"[DEBUG SELECT] UI Text: '{selectedCheckBoxes[0].Text}' | Extracted OrdName: {selectedPO.OrdName}, OLINE: {selectedPO.OLINE}");
+                _ORDNAME = Convert.ToString(selectedPO.OrdName);
+                _OLINE = Convert.ToInt32(selectedPO.OLINE);
+                allowPrintOnSuccess = true;
+            }
+
+            try
+            {
+                SetInputLockState(true);
+
+                if (tbtOUT.Checked)
+                {
+                    TDocument documentT = new TDocument
                     {
-                        if (txtbINdoc.Text == string.Empty)
-                        {
-                            MessageBox.Show("Please enter the supplier document description", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            txtbINdoc.Focus();
-                            return;
-                        }
-                        else
-                        {
-                            _BOOKNUM = txtbINdoc.Text;
-                            _SUPNAME = "CLIENT";
-                            canPrint = true;
-                        }
-                    }
-                    else if (tbtOUT.Checked)
+                        USERLOGIN = _OWNERLOGIN,
+                        TYPE = "T",
+                        CURDATE = DateTimeOffset.UtcNow,
+                        WARHSNAME = selectedWarehouse.WARHSNAME,
+                        BOOKNUM = _BOOKNUM,
+                        TOWARHSNAME = "Flr",
+                        TRANSORDER_T_SUBFORM = new List<TransOrder>
+                {
+                    new TransOrder
                     {
-                        if (txtbOUT.Text == string.Empty)
-                        {
-                            MessageBox.Show("Please enter the requester", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            txtbOUT.Focus();
-                            return;
-                        }
-                        else
-                        {
-                            _BOOKNUM = txtbOUT.Text;
-                            _SUPNAME = "***";
-                        }
+                        PARTNAME = txtbInputIPN.Text,
+                        QUANT = qty,
+                        PACKCODE = cmbPackCode.SelectedItem != null ? cmbPackCode.SelectedItem.ToString() : "Bag",
+                        UNITNAME = "יח'"
                     }
-                    else if (rbtMFG.Checked)
-                    {
-                        _BOOKNUM = "MFG";
-                        _SUPNAME = "MFG";
-                        canPrint = true;
-                    }
-                    //else if (rbtFTK.Checked)
-                    //{
-                    //    _BOOKNUM = txtbINdoc.Text;
-                    //    _SUPNAME = null;
-
-                    //    var checkedBoxes = flpOpenPOs.Controls
-                    //                               .OfType<CheckBox>()
-                    //                               .Where(cb => cb.Checked)
-                    //                               .ToList();
-
-                    //    if (checkedBoxes.Count > 1)
-                    //    {
-                    //        MessageBox.Show("Please select only one Purchase Order.", "Multiple Selection");
-                    //        return;
-                    //    }
-
-                    //    var selectedPO = checkedBoxes.FirstOrDefault()?.Tag as dynamic;
-
-                    //    if (selectedPO != null)
-                    //    {
-                    //        _ORDNAME = selectedPO.OrdName;
-                    //        canPrint = true;
-                    //    }
-                    //    else
-                    //    {
-                    //        MessageBox.Show("Please select a purchase order.", "No Selection",
-                    //            MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    //        return;
-                    //    }
-                    //}
-
-                    else if (rbtFTK.Checked)
-                    {
-                        _BOOKNUM = txtbINdoc.Text;
-                        _SUPNAME = null;
-
-                        var selectedCheckBoxes = flpOpenPOs.Controls
-                                                           .OfType<System.Windows.Forms.CheckBox>()
-                                                           .Where(cb => cb.Checked)
-                                                           .ToList();
-
-                        if (selectedCheckBoxes.Count == 0)
-                        {
-                            MessageBox.Show("Please select a purchase order.", "No Selection",
-                                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            return;
-                        }
-
-                        if (selectedCheckBoxes.Count > 1)
-                        {
-                            MessageBox.Show("Please select only one Purchase Order.", "Multiple Selection",
-                                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            return;
-                        }
-
-                        // Safely extract Tag as dynamic without pattern matching
-                        dynamic selectedPO = selectedCheckBoxes[0].Tag;
-
-                        if (selectedPO != null)
-                        {
-                            // <--- ADD THIS LOG TO VERIFY EXTRACTION --->
-                            AppendLog($"[DEBUG SELECT] UI Text: '{selectedCheckBoxes[0].Text}' | Extracted OrdName: {selectedPO.OrdName}, OLINE: {selectedPO.OLINE}");
-                            _ORDNAME = Convert.ToString(selectedPO.OrdName);
-                            _OLINE = Convert.ToInt32(selectedPO.OLINE);
-                            canPrint = true;
-                        }
-                        else
-                        {
-                            MessageBox.Show("Selected item does not contain valid PO data.", "Data Error",
-                                            MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            return;
-                        }
-                    }
-
-                    // --- START OF SAFE DISPATCH BLOCK ---
-                    try
-                    {
-                        // Freeze fields right before initiating network activity
-                        SetInputLockState(true);
-
-                        if (tbtOUT.Checked)
-                        {
-                            // Create a new TDocument object for outgoing transactions
-                            TDocument documentT = new TDocument
-                            {
-                                USERLOGIN = _OWNERLOGIN,
-                                TYPE = "T", // Set the document type
-                                CURDATE = DateTimeOffset.UtcNow,
-                                WARHSNAME = selectedWarehouse.WARHSNAME,
-                                BOOKNUM = _BOOKNUM, // Set the supplier number
-                                TOWARHSNAME = "Flr",
-                                TRANSORDER_T_SUBFORM = new List<TransOrder>
-                        {
-                            new TransOrder
-                            {
-                                PARTNAME = txtbInputIPN.Text,
-                                QUANT = int.Parse(txtbInputQty.Text),
-                                PACKCODE = cmbPackCode.SelectedItem != null ? cmbPackCode.SelectedItem.ToString() : "Bag",
-                                UNITNAME = "יח'"
-                            }
-                        }
-                            };
-                            await WarehouseService.TransfertDocumentAsync(documentT, this, settings);
-                        }
-                        else
-                        {
-                            // Create a new Document object for incoming and manufacturing transactions
-                            Document Pdocument = new Document
-                            {
-                                TYPE = "P", // Set the document type
-                                CURDATE = DateTimeOffset.UtcNow,
-                                SUPNAME = _SUPNAME, // Set the supplier name
-                                BOOKNUM = _BOOKNUM, // Set the supplier number
-                                ORDNAME = _ORDNAME,
-                                TOWARHSNAME = selectedWarehouse.WARHSNAME,
-                                TRANSORDER_P_SUBFORM = new List<TransOrder>
-                        {
-                            new TransOrder
-                            {
-                                PARTNAME = txtbInputIPN.Text,
-                                QUANT = int.Parse(txtbInputQty.Text),
-                                OKLINE = _OLINE,
-                                PACKCODE = cmbPackCode.SelectedItem != null ? cmbPackCode.SelectedItem.ToString() : "Bag",
-                                UNITNAME = "יח'"
-                            }
-                        }
-                            };
-                            await WarehouseService.InsertDocumentAsync(Pdocument, this, settings);
-                        }
-
-
-                    }
-                    catch (Exception ex)
-                    {
-                        // Captures an unhandled thread crash or UI exception context 
-                        AppendLog($"UI execution encountered an issue: {ex.Message}\n", Color.Red);
-                    }
-                    finally
-                    {
-                        // This ALWAYS triggers when the awaits return or fail.
-                        // It cleanly unfreezes input states without risk of lockouts.
-                        SetInputLockState(false);
-                        // 2. Schedule focus after the UI message queue completes control state updates
-                        this.BeginInvoke(new System.Action(() =>
-                        {
-                            if (lastUserInput != null && lastUserInput.CanFocus)
-                            {
-                                lastUserInput.Focus();
-                                if (lastUserInput is TextBox tb)
-                                {
-                                    tb.SelectAll(); // Convenient for barcode scanners/rapid entry
-                                }
-                            }
-                        }));
-                    }
-                    // --- END OF SAFE DISPATCH BLOCK ---
+                }
+                    };
+                    await WarehouseService.TransfertDocumentAsync(documentT, this, settings);
                 }
                 else
                 {
-                    MessageBox.Show("Selected warehouse not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Document Pdocument = new Document
+                    {
+                        TYPE = "P",
+                        CURDATE = DateTimeOffset.UtcNow,
+                        SUPNAME = _SUPNAME,
+                        BOOKNUM = _BOOKNUM,
+                        ORDNAME = _ORDNAME,
+                        TOWARHSNAME = selectedWarehouse.WARHSNAME,
+                        TRANSORDER_P_SUBFORM = new List<TransOrder>
+                {
+                    new TransOrder
+                    {
+                        PARTNAME = txtbInputIPN.Text,
+                        QUANT = qty,
+                        OKLINE = _OLINE,
+                        PACKCODE = cmbPackCode.SelectedItem != null ? cmbPackCode.SelectedItem.ToString() : "Bag",
+                        UNITNAME = "יח'"
+                    }
                 }
+                    };
+                    await WarehouseService.InsertDocumentAsync(Pdocument, this, settings);
+                }
+
+                canPrint = allowPrintOnSuccess;
+                return true;
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Please check data fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                canPrint = false;
+                AppendLog($"UI execution encountered an issue: {ex.Message}\n", Color.Red);
+                return false;
+            }
+            finally
+            {
+                SetInputLockState(false);
+                this.BeginInvoke(new System.Action(() =>
+                {
+                    if (lastUserInput != null && lastUserInput.CanFocus)
+                    {
+                        lastUserInput.Focus();
+                        if (lastUserInput is TextBox tb)
+                        {
+                            tb.SelectAll();
+                        }
+                    }
+                }));
             }
         }
         private void SetInputLockState(bool isLocked)
