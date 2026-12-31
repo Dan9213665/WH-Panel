@@ -1519,71 +1519,152 @@ namespace WH_Panel
         {
             textBox1.Focus();
         }
+        //private void button4_Click_1(object sender, EventArgs e)
+        //{
+        //    List<WHitem> inWHstock = new List<WHitem>();
+        //    for (int i = 0; i < dataGridView1.RowCount; i++)
+        //    {
+        //        int res = 0;
+        //        int toStk;
+        //        bool stk = int.TryParse(dataGridView1.Rows[i].Cells[dataGridView1.Columns["Stock"].Index].Value.ToString(), out res);
+        //        if (stk)
+        //        {
+        //            toStk = res;
+        //        }
+        //        else
+        //        {
+        //            toStk = 0;
+        //        }
+        //        WHitem wHitemABC = new WHitem()
+        //        {
+        //            IPN = dataGridView1.Rows[i].Cells[dataGridView1.Columns["IPN"].Index].Value.ToString(),
+        //            Manufacturer = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Manufacturer"].Index].Value.ToString(),
+        //            MFPN = dataGridView1.Rows[i].Cells[dataGridView1.Columns["MFPN"].Index].Value.ToString(),
+        //            Description = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Description"].Index].Value.ToString(),
+        //            Stock = toStk,
+        //            Updated_on = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Updated_on"].Index].Value.ToString(),
+        //            Comments = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Comments"].Index].Value.ToString(),
+        //            Source_Requester = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Source_Requester"].Index].Value.ToString()
+        //        };
+        //        inWHstock.Add(wHitemABC);
+        //        inWHstock.OrderBy(x => x.Updated_on).ToList();
+        //    }
+        //    List<WHitem> negatiVEQTYs = new List<WHitem>();
+        //    for (int i = 0; i < inWHstock.Count; i++)
+        //    {
+        //        if (inWHstock[i].Stock < 0)
+        //        {
+        //            negatiVEQTYs.Add(inWHstock[i]);
+        //        }
+        //    }
+        //    List<WHitem> positiveInWH = new List<WHitem>();
+        //    for (int k = 0; k < inWHstock.Count; k++)
+        //    {
+        //        if (inWHstock[k].Stock > 0)
+        //        {
+        //            positiveInWH.Add(inWHstock[k]);
+        //        }
+        //    }
+        //    for (int i = 0; i < negatiVEQTYs.Count; i++)
+        //    {
+        //        for (int j = 0; j < positiveInWH.Count; j++)
+        //        {
+        //            if (Math.Abs(negatiVEQTYs[i].Stock) == positiveInWH[j].Stock)
+        //            {
+        //                positiveInWH.Remove((WHitem)positiveInWH[j]);
+        //                break;
+        //            }
+        //        }
+        //    }
+        //    IEnumerable<WHitem> WHdata = positiveInWH;
+        //    DataTable INWH = new DataTable();
+        //    using (var reader = ObjectReader.Create(WHdata))
+        //    {
+        //        INWH.Load(reader);
+        //    }
+        //    DataView dv = INWH.DefaultView;
+        //    dataGridView1.DataSource = dv;
+        //    dataGridView1.Update();
+        //    SetSTOCKiewColumsOrder();
+        //}
+
+
         private void button4_Click_1(object sender, EventArgs e)
         {
             List<WHitem> inWHstock = new List<WHitem>();
+
+            int colStock = dataGridView1.Columns["Stock"].Index;
+            int colIPN = dataGridView1.Columns["IPN"].Index;
+            int colMfg = dataGridView1.Columns["Manufacturer"].Index;
+            int colMFPN = dataGridView1.Columns["MFPN"].Index;
+            int colDesc = dataGridView1.Columns["Description"].Index;
+            int colUpdated = dataGridView1.Columns["Updated_on"].Index;
+            int colComments = dataGridView1.Columns["Comments"].Index;
+            int colSource = dataGridView1.Columns["Source_Requester"].Index;
+
             for (int i = 0; i < dataGridView1.RowCount; i++)
             {
-                int res = 0;
-                int toStk;
-                bool stk = int.TryParse(dataGridView1.Rows[i].Cells[dataGridView1.Columns["Stock"].Index].Value.ToString(), out res);
-                if (stk)
+                if (dataGridView1.Rows[i].IsNewRow) continue;
+
+                int.TryParse(dataGridView1.Rows[i].Cells[colStock].Value?.ToString(), out int toStk);
+
+                inWHstock.Add(new WHitem
                 {
-                    toStk = res;
-                }
-                else
-                {
-                    toStk = 0;
-                }
-                WHitem wHitemABC = new WHitem()
-                {
-                    IPN = dataGridView1.Rows[i].Cells[dataGridView1.Columns["IPN"].Index].Value.ToString(),
-                    Manufacturer = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Manufacturer"].Index].Value.ToString(),
-                    MFPN = dataGridView1.Rows[i].Cells[dataGridView1.Columns["MFPN"].Index].Value.ToString(),
-                    Description = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Description"].Index].Value.ToString(),
+                    IPN = dataGridView1.Rows[i].Cells[colIPN].Value?.ToString() ?? string.Empty,
+                    Manufacturer = dataGridView1.Rows[i].Cells[colMfg].Value?.ToString() ?? string.Empty,
+                    MFPN = dataGridView1.Rows[i].Cells[colMFPN].Value?.ToString() ?? string.Empty,
+                    Description = dataGridView1.Rows[i].Cells[colDesc].Value?.ToString() ?? string.Empty,
                     Stock = toStk,
-                    Updated_on = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Updated_on"].Index].Value.ToString(),
-                    Comments = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Comments"].Index].Value.ToString(),
-                    Source_Requester = dataGridView1.Rows[i].Cells[dataGridView1.Columns["Source_Requester"].Index].Value.ToString()
-                };
-                inWHstock.Add(wHitemABC);
-                inWHstock.OrderBy(x => x.Updated_on).ToList();
+                    Updated_on = dataGridView1.Rows[i].Cells[colUpdated].Value?.ToString() ?? string.Empty,
+                    Comments = dataGridView1.Rows[i].Cells[colComments].Value?.ToString() ?? string.Empty,
+                    Source_Requester = dataGridView1.Rows[i].Cells[colSource].Value?.ToString() ?? string.Empty
+                });
             }
-            List<WHitem> negatiVEQTYs = new List<WHitem>();
-            for (int i = 0; i < inWHstock.Count; i++)
+
+            // Parse Updated_on as DateTime once; fallback to DateTime.MinValue if unparseable.
+            // Adjust the format/culture if your grid uses dd/MM/yyyy explicitly.
+            DateTime ParseDate(string s) =>
+                DateTime.TryParse(s, out DateTime dt) ? dt : DateTime.MinValue;
+
+            // Sort oldest -> newest so removing the first match cancels out the older 2023 entry
+            // and keeps the more current entry.
+            List<WHitem> negatiVEQTYs = inWHstock
+                .Where(x => x.Stock < 0)
+                .OrderBy(x => ParseDate(x.Updated_on))
+                .ToList();
+
+            List<WHitem> positiveInWH = inWHstock
+                .Where(x => x.Stock > 0)
+                .OrderBy(x => ParseDate(x.Updated_on))
+                .ToList();
+
+            foreach (var neg in negatiVEQTYs)
             {
-                if (inWHstock[i].Stock < 0)
+                int absQty = Math.Abs(neg.Stock);
+
+                // Match on IPN (and MFPN if needed) as well as quantity
+                var match = positiveInWH.FirstOrDefault(pos =>
+                    pos.IPN == neg.IPN &&
+                    pos.Stock == absQty);
+
+                if (match != null)
                 {
-                    negatiVEQTYs.Add(inWHstock[i]);
+                    positiveInWH.Remove(match);
                 }
             }
-            List<WHitem> positiveInWH = new List<WHitem>();
-            for (int k = 0; k < inWHstock.Count; k++)
-            {
-                if (inWHstock[k].Stock > 0)
-                {
-                    positiveInWH.Add(inWHstock[k]);
-                }
-            }
-            for (int i = 0; i < negatiVEQTYs.Count; i++)
-            {
-                for (int j = 0; j < positiveInWH.Count; j++)
-                {
-                    if (Math.Abs(negatiVEQTYs[i].Stock) == positiveInWH[j].Stock)
-                    {
-                        positiveInWH.Remove((WHitem)positiveInWH[j]);
-                        break;
-                    }
-                }
-            }
-            IEnumerable<WHitem> WHdata = positiveInWH;
+
+            // Optional: display newest items at the top of the grid
+            var finalData = positiveInWH
+                .OrderByDescending(x => ParseDate(x.Updated_on))
+                .ToList();
+
             DataTable INWH = new DataTable();
-            using (var reader = ObjectReader.Create(WHdata))
+            using (var reader = ObjectReader.Create(finalData))
             {
                 INWH.Load(reader);
             }
-            DataView dv = INWH.DefaultView;
-            dataGridView1.DataSource = dv;
+
+            dataGridView1.DataSource = INWH.DefaultView;
             dataGridView1.Update();
             SetSTOCKiewColumsOrder();
         }
